@@ -2239,8 +2239,12 @@
   "blurb": "A podcast series dedicated to discussions of culture, theory and new media: 14 interviews and talks, 2009 to 2015.",
   "meta": "Podcast",
   "year": "2009–2015",
-  "html": "<p>Culture Machine Live was the podcast of the open access journal <a href=\"https://culturemachine.net/\" target=\"_blank\" rel=\"noopener\">Culture Machine</a>, and part of my work with the <a href=\"/work/disruptive-media/\">Centre for Disruptive Media</a> at Coventry University.</p><p>It started with the Hope salons at the Whitechapel Gallery (Gayatri Chakravorty Spivak, Richard Sennett, Chantal Mouffe and Peter Osborne), then became a run of interviews on digital humanities, publishing and media theory with Alan Liu, Geert Lovink, Mark Fenster, Ted Striphas, Alessandro Ludovico, Sarah Kember and Joanna Zylinska, Johanna Drucker, Federica Frabetti, N. Katherine Hayles and Adrian Johns.</p><p>All 14 episodes are on <a href=\"/culturemachine/\">the podcast page</a>, dated, with notes and a player, and the <a href=\"/culturemachine/feed.xml\">RSS feed</a> works in any podcast app.</p>",
+  "html": "<p>Culture Machine Live was the podcast of the open access journal <a href=\"https://culturemachine.net/\" target=\"_blank\" rel=\"noopener\">Culture Machine</a>, and part of my work with the <a href=\"/work/disruptive-media/\">Centre for Disruptive Media</a> at Coventry University.</p><p>It started with the Hope salons at the Whitechapel Gallery (Gayatri Chakravorty Spivak, Richard Sennett, Chantal Mouffe and Peter Osborne), then became a run of interviews on digital humanities, publishing and media theory with Alan Liu, Geert Lovink, Mark Fenster, Ted Striphas, Alessandro Ludovico, Sarah Kember and Joanna Zylinska, Johanna Drucker, Federica Frabetti, N. Katherine Hayles and Adrian Johns.</p><p>All 14 episodes are on <a href=\"/culturemachine/\">the podcast page</a>, dated, with notes and a player, and it's on <a href=\"https://open.spotify.com/show/5QdSy6K1MQtAcAe7v0QnG4\" target=\"_blank\" rel=\"noopener\">Spotify</a>, with an <a href=\"/culturemachine/feed.xml\">RSS feed</a> for any other podcast app.</p>",
   "links": [
+   {
+    "label": "Listen on Spotify",
+    "url": "https://open.spotify.com/show/5QdSy6K1MQtAcAe7v0QnG4"
+   },
    {
     "label": "Podcast RSS feed",
     "url": "https://petewoodbridge.com/culturemachine/feed.xml"

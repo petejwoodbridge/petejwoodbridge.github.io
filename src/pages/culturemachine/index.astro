@@ -27,6 +27,7 @@ const schema = {
   image: new URL(u("/img/culturemachine/cover.jpg"), Astro.site ?? Astro.url).href,
   inLanguage: "en",
   license: show.licenseUrl,
+  sameAs: show.listen.map((l) => l.url),
   author: { "@type": "Organization", name: show.author },
   episode: eps.map((e) => ({
     "@type": "PodcastEpisode",
@@ -53,9 +54,10 @@ const schema = {
         <p class="eyebrow">Podcast · {first}–{last}</p>
         <h1 class="display h-xl">Theory, on tape.</h1>
         <p class="lead measure cmhead__strap"><strong>{show.title}.</strong> {show.tagline}.</p>
-        <p class="muted measure cmhead__copy">{eps.length} interviews and talks from the open access journal <a href="https://culturemachine.net/" target="_blank" rel="noopener">Culture Machine</a>, part of my work with the <a href={u("/work/disruptive-media")}>Centre for Disruptive Media</a> at Coventry University. Every episode is here, oldest at the bottom, and the feed below works in any podcast app.</p>
+        <p class="muted measure cmhead__copy">{eps.length} interviews and talks from the open access journal <a href="https://culturemachine.net/" target="_blank" rel="noopener">Culture Machine</a>, part of my work with the <a href={u("/work/disruptive-media")}>Centre for Disruptive Media</a> at Coventry University. Every episode is here, oldest at the bottom. It's on Spotify, and the RSS feed works in any other podcast app.</p>
         <div class="btn-row cmhead__actions">
-          <a class="btn btn--volt" href={u(feed)}>RSS feed <span class="arrow" aria-hidden="true">↗</span></a>
+          {show.listen.map((l) => <a class="btn btn--volt" href={l.url} target="_blank" rel="noopener">Listen on {l.label} <span class="arrow" aria-hidden="true">↗</span></a>)}
+          <a class="btn btn--ghost" href={u(feed)}>RSS feed <span class="arrow" aria-hidden="true">↗</span></a>
           <button type="button" class="btn btn--ghost" data-copy={feedUrl}>Copy feed link</button>
           <a class="btn btn--ghost" href={show.archiveItem} target="_blank" rel="noopener">Internet Archive <span class="arrow" aria-hidden="true">↗</span></a>
         </div>
