@@ -1,0 +1,103 @@
+/*
+ * How the Culture Machine Live feed looks when someone opens feed.xml in a browser.
+ * Podcast apps ignore it. This is plain CSS on the XML (not XSLT, which Chrome removed in November 2026),
+ * so it can show and hide elements and add text, but it cannot make links. Paths are relative to this
+ * file, so they work under any base path.
+ */
+@namespace itunes url("http://www.itunes.com/dtds/podcast-1.0.dtd");
+
+@font-face { font-family: "Bricolage Grotesque"; font-weight: 700 800; font-display: swap; src: url("../fonts/bricolage-grotesque.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Sans"; font-weight: 400 700; font-display: swap; src: url("../fonts/instrument-sans.woff2") format("woff2"); }
+
+rss {
+  display: block;
+  min-height: 100vh;
+  background: #0a0a0b;
+  color: #f3efe6;
+  font-family: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  padding: clamp(20px, 5vw, 72px);
+}
+
+channel { display: block; max-width: 760px; margin: 0 auto; }
+channel > * { display: none; }
+
+/* What this page is, and what to do with it. */
+channel::before {
+  display: block;
+  content: "This is the podcast feed for Culture Machine Live. To subscribe, copy the address from your browser's address bar into any podcast app. To listen here, go to petewoodbridge.com/culturemachine.";
+  border: 1px solid #d9ff3f;
+  border-radius: 6px;
+  padding: 1em 1.2em;
+  margin-bottom: 2.4em;
+  color: #d9ff3f;
+  font-size: 0.95rem;
+}
+
+channel > title {
+  display: block;
+  font-family: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+channel > title::before {
+  display: block;
+  content: "";
+  width: 180px;
+  height: 180px;
+  margin-bottom: 1.4rem;
+  border-radius: 6px;
+  background: url("../img/culturemachine/cover-600.webp") center / cover;
+}
+
+channel > description {
+  display: block;
+  margin-top: 1rem;
+  color: #a09c94;
+  font-size: 1.1rem;
+}
+
+channel > item {
+  display: flex;
+  flex-direction: column;
+  padding: 2em 0;
+  border-bottom: 1px solid rgba(243, 239, 230, 0.14);
+}
+channel > item:first-of-type { margin-top: 2em; border-top: 1px solid rgba(243, 239, 230, 0.14); }
+item > * { display: none; }
+
+item > pubDate {
+  display: block;
+  color: #d9ff3f;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+item > title {
+  display: block;
+  margin-top: 0.4rem;
+  font-family: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+item > itunes|summary {
+  display: block;
+  margin-top: 0.8rem;
+  color: #a09c94;
+  white-space: pre-line;
+}
+
+/* The itunes:title repeats the title; CSS type selectors match any namespace, so hide it by name. */
+item > itunes|title { display: none; }
+
+/* Order inside an item: date, title, notes. */
+item > pubDate { order: 1; }
+item > title { order: 2; }
+item > itunes|summary { order: 3; }

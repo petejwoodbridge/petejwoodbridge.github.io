@@ -42,6 +42,7 @@ export const GET: APIRoute = ({ site: siteUrl }) => {
       <pubDate>${e.pubDate}</pubDate>
       <description>${cdata(e.html)}</description>
       <content:encoded>${cdata(e.html)}</content:encoded>
+      <itunes:summary>${esc(e.text)}</itunes:summary>
       <enclosure url="${esc(e.audio)}" length="${e.bytes}" type="audio/mpeg"/>
       <itunes:duration>${e.duration}</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
@@ -49,7 +50,10 @@ export const GET: APIRoute = ({ site: siteUrl }) => {
       <itunes:image href="${cover}"/>
     </item>`).join("");
 
+  // feed.css (in public/culturemachine/) styles the feed for anyone who opens it in a browser; podcast apps ignore it.
+  // itunes:summary above is the plain-text version of the notes that the stylesheet shows, since CSS cannot render the HTML.
   const body = `<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/css" href="feed.css"?>
 <rss version="2.0"
   xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"
   xmlns:content="http://purl.org/rss/1.0/modules/content/"
