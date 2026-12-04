@@ -1,6 +1,7 @@
 ---
 import { u } from "../../lib/url";
 import Base from "../../layouts/Base.astro";
+import TapeField from "../../components/TapeField.astro";
 import show from "../../data/culturemachine.json";
 
 // Every episode, newest first, from src/data/culturemachine.json. The audio is on the Internet Archive;
@@ -49,6 +50,7 @@ const schema = {
   feed={{ href: feed, title: show.title }}
 >
   <section class="cmhead">
+    <TapeField />
     <div class="container cmhead__grid">
       <div>
         <p class="eyebrow">Podcast · {first}–{last}</p>
@@ -75,7 +77,7 @@ const schema = {
             <p class="cmep__meta"><time datetime={e.published.slice(0, 10)}>{date(e.published)}</time><span aria-hidden="true"> · </span><span>{mins(e.duration)}</span></p>
             <h2 class="cmep__title">{e.title}</h2>
             <div class="prose cmep__notes" set:html={e.html} />
-            <audio class="cmep__audio" controls preload="none" src={e.audio} aria-label={`Play ${e.title}`}></audio>
+            <audio class="cmep__audio" controls preload="none" data-tape src={e.audio} aria-label={`Play ${e.title}`}></audio>
             <p class="cmep__dl"><a href={e.audio} download>Download MP3 <span class="muted">({mb(e.bytes)})</span></a></p>
           </li>
         ))}
@@ -86,8 +88,9 @@ const schema = {
 </Base>
 
 <style>
-  .cmhead { padding: 150px 0 clamp(40px, 5vw, 72px); }
-  .cmhead__grid { display: grid; grid-template-columns: 1fr minmax(200px, 340px); gap: clamp(24px, 4vw, 64px); align-items: end; }
+  .cmhead { position: relative; padding: 150px 0 clamp(40px, 5vw, 72px); }
+  /* above the tape deck backdrop (TapeField) */
+  .cmhead__grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr minmax(200px, 340px); gap: clamp(24px, 4vw, 64px); align-items: end; }
   .cmhead__art { width: 100%; height: auto; border-radius: 6px; }
   .cmhead__strap { margin-top: 1.4rem; }
   .cmhead__copy { margin-top: 1rem; font-size: clamp(1.05rem, 1.35vw, 1.2rem); line-height: 1.55; }
