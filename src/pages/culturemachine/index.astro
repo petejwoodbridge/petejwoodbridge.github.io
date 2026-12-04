@@ -1,0 +1,132 @@
+---
+import { u } from "../../lib/url";
+import Base from "../../layouts/Base.astro";
+import show from "../../data/culturemachine.json";
+
+// Every episode, newest first, from src/data/culturemachine.json. The audio is on the Internet Archive;
+// the feed that podcast apps read is ./feed.xml.ts.
+const eps = show.episodes;
+const date = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const mins = (s: number) => {
+  const m = Math.round(s / 60);
+  return m < 60 ? `${m} min` : `${Math.floor(m / 60)} hr ${m % 60} min`;
+};
+const mb = (b: number) => `${Math.round(b / 1e6)} MB`;
+const first = eps[eps.length - 1].published.slice(0, 4);
+const last = eps[0].published.slice(0, 4);
+const feed = "/culturemachine/feed.xml";
+const feedUrl = new URL(u(feed), Astro.site ?? Astro.url).href;
+const pageUrl = new URL(u("/culturemachine/"), Astro.site ?? Astro.url).href;
+
+const schema = {
+  "@type": "PodcastSeries",
+  name: show.title,
+  description: show.description,
+  url: pageUrl,
+  webFeed: feedUrl,
+  image: new URL(u("/img/culturemachine/cover.jpg"), Astro.site ?? Astro.url).href,
+  inLanguage: "en",
+  license: show.licenseUrl,
+  author: { "@type": "Organization", name: show.author },
+  episode: eps.map((e) => ({
+    "@type": "PodcastEpisode",
+    name: e.title,
+    url: `${pageUrl}#${e.slug}`,
+    datePublished: e.published.slice(0, 10),
+    description: e.text,
+    timeRequired: `PT${Math.round(e.duration / 60)}M`,
+    associatedMedia: { "@type": "MediaObject", contentUrl: e.audio, encodingFormat: "audio/mpeg" },
+  })),
+};
+---
+<Base
+  title="Culture Machine Live podcast"
+  description={`${show.tagline}. All ${eps.length} episodes, ${first}–${last}, with an RSS feed for any podcast app.`}
+  image="/img/culturemachine/og.jpg"
+  imageAlt="Culture Machine Live"
+  schema={schema}
+  feed={{ href: feed, title: show.title }}
+>
+  <section class="cmhead">
+    <div class="container cmhead__grid">
+      <div>
+        <p class="eyebrow">Podcast · {first}–{last}</p>
+        <h1 class="display h-xl">Theory, on tape.</h1>
+        <p class="lead measure cmhead__strap"><strong>{show.title}.</strong> {show.tagline}.</p>
+        <p class="muted measure cmhead__copy">{eps.length} interviews and talks from the open access journal <a href="https://culturemachine.net/" target="_blank" rel="noopener">Culture Machine</a>, part of my work with the <a href={u("/work/disruptive-media")}>Centre for Disruptive Media</a> at Coventry University. Every episode is here, oldest at the bottom, and the feed below works in any podcast app.</p>
+        <div class="btn-row cmhead__actions">
+          <a class="btn btn--volt" href={u(feed)}>RSS feed <span class="arrow" aria-hidden="true">↗</span></a>
+          <button type="button" class="btn btn--ghost" data-copy={feedUrl}>Copy feed link</button>
+          <a class="btn btn--ghost" href={show.archiveItem} target="_blank" rel="noopener">Internet Archive <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+        <p class="cmhead__hint muted" role="status" aria-live="polite" data-copy-status>Paste the feed link into your podcast app to subscribe.</p>
+      </div>
+      <img class="cmhead__art" src={u("/img/culturemachine/cover-600.webp")} alt="Culture Machine Live cover art" width="600" height="600" decoding="async" />
+    </div>
+  </section>
+
+  <section class="section section--tight section--line">
+    <div class="container">
+      <ol class="cmlist">
+        {eps.map((e) => (
+          <li class="cmep" id={e.slug}>
+            <p class="cmep__meta"><time datetime={e.published.slice(0, 10)}>{date(e.published)}</time><span aria-hidden="true"> · </span><span>{mins(e.duration)}</span></p>
+            <h2 class="cmep__title">{e.title}</h2>
+            <div class="prose cmep__notes" set:html={e.html} />
+            <audio class="cmep__audio" controls preload="none" src={e.audio} aria-label={`Play ${e.title}`}></audio>
+            <p class="cmep__dl"><a href={e.audio} download>Download MP3 <span class="muted">({mb(e.bytes)})</span></a></p>
+          </li>
+        ))}
+      </ol>
+      <p class="muted cmlicence">Published under <a href={show.licenseUrl} target="_blank" rel="noopener">Creative Commons Attribution 2.0 UK</a>. Audio hosted by the <a href={show.archiveItem} target="_blank" rel="noopener">Internet Archive</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cmhead { padding: 150px 0 clamp(40px, 5vw, 72px); }
+  .cmhead__grid { display: grid; grid-template-columns: 1fr minmax(200px, 340px); gap: clamp(24px, 4vw, 64px); align-items: end; }
+  .cmhead__art { width: 100%; height: auto; border-radius: 6px; }
+  .cmhead__strap { margin-top: 1.4rem; }
+  .cmhead__copy { margin-top: 1rem; font-size: clamp(1.05rem, 1.35vw, 1.2rem); line-height: 1.55; }
+  .cmhead__copy a, .cmlicence a, .cmep__dl a { text-decoration: underline; text-decoration-color: var(--volt); text-underline-offset: 0.18em; }
+  .cmhead__actions { margin-top: 1.8rem; }
+  .cmhead__hint { margin-top: 0.9rem; font-size: 0.85rem; }
+  @media (max-width: 800px) {
+    .cmhead__grid { grid-template-columns: 1fr; }
+    .cmhead__art { max-width: 260px; order: -1; }
+  }
+
+  .cmlist { display: grid; gap: 0; list-style: none; padding: 0; margin: 0; }
+  .cmep { padding: clamp(28px, 3.5vw, 48px) 0; border-bottom: 1px solid var(--line); scroll-margin-top: 100px; }
+  .cmep:first-child { padding-top: 0; }
+  .cmep__meta { font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--volt); }
+  .cmep__title { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.4rem, 2.6vw, 2.2rem); letter-spacing: -0.03em; line-height: 1.05; margin-top: 0.6rem; max-width: 30ch; }
+  .cmep__notes { margin-top: 1rem; max-width: 72ch; }
+  .cmep__notes :global(p) { margin-bottom: 0.8em; }
+  .cmep__audio { display: block; width: 100%; max-width: 720px; margin-top: 1.2rem; color-scheme: dark; }
+  .cmep__dl { margin-top: 0.7rem; font-size: 0.9rem; }
+  .cmlicence { margin-top: 2rem; font-size: 0.9rem; }
+</style>
+
+<script>
+  // "Copy feed link": one listener for the whole visit, so it also works after a client-side navigation.
+  document.addEventListener("click", async (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-copy]");
+    if (!btn) return;
+    const status = document.querySelector<HTMLElement>("[data-copy-status]");
+    try {
+      await navigator.clipboard.writeText(btn.dataset.copy as string);
+      if (status) status.textContent = "Feed link copied. Paste it into your podcast app.";
+    } catch {
+      if (status) status.textContent = `Feed link: ${btn.dataset.copy}`;
+    }
+  });
+
+  // One episode at a time: starting a player pauses any other.
+  document.addEventListener("play", (e) => {
+    const t = e.target;
+    if (!(t instanceof HTMLAudioElement)) return;
+    document.querySelectorAll("audio").forEach((a) => { if (a !== t) a.pause(); });
+  }, true);
+</script>

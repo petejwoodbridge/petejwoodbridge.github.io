@@ -2231,5 +2231,36 @@
   "themes": [
    "music"
   ]
+ },
+ {
+  "slug": "culture-machine-live",
+  "title": "Culture Machine Live",
+  "seoTitle": "Culture Machine Live: Theory Podcast, 2009–2015",
+  "blurb": "A podcast series dedicated to discussions of culture, theory and new media: 14 interviews and talks, 2009 to 2015.",
+  "meta": "Podcast",
+  "year": "2009–2015",
+  "html": "<p>Culture Machine Live was the podcast of the open access journal <a href=\"https://culturemachine.net/\" target=\"_blank\" rel=\"noopener\">Culture Machine</a>, and part of my work with the <a href=\"/work/disruptive-media/\">Centre for Disruptive Media</a> at Coventry University.</p><p>It started with the Hope salons at the Whitechapel Gallery (Gayatri Chakravorty Spivak, Richard Sennett, Chantal Mouffe and Peter Osborne), then became a run of interviews on digital humanities, publishing and media theory with Alan Liu, Geert Lovink, Mark Fenster, Ted Striphas, Alessandro Ludovico, Sarah Kember and Joanna Zylinska, Johanna Drucker, Federica Frabetti, N. Katherine Hayles and Adrian Johns.</p><p>All 14 episodes are on <a href=\"/culturemachine/\">the podcast page</a>, dated, with notes and a player, and the <a href=\"/culturemachine/feed.xml\">RSS feed</a> works in any podcast app.</p>",
+  "links": [
+   {
+    "label": "Podcast RSS feed",
+    "url": "https://petewoodbridge.com/culturemachine/feed.xml"
+   },
+   {
+    "label": "Audio on the Internet Archive",
+    "url": "https://archive.org/details/culture-machine-live"
+   },
+   {
+    "label": "Culture Machine journal",
+    "url": "https://culturemachine.net/"
+   }
+  ],
+  "external": "/culturemachine/",
+  "video": null,
+  "poster": null,
+  "image": "/img/culturemachine/og.jpg",
+  "thumb": "/img/culturemachine/tile.webp",
+  "themes": [
+   "teaching"
+  ]
  }
 ]

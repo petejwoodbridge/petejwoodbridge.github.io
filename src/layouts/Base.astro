@@ -15,6 +15,8 @@ interface Props {
   type?: "website" | "profile" | "article";
   noindex?: boolean;
   schema?: Record<string, unknown> | Record<string, unknown>[];
+  /** An RSS feed for this page, announced in <head> so podcast apps and feed readers can find it. */
+  feed?: { href: string; title: string };
 }
 const {
   title,
@@ -24,6 +26,7 @@ const {
   type = "website",
   noindex = false,
   schema,
+  feed,
 } = Astro.props;
 // Inner pages prefix their own name. The homepage title carries the role and city too,
 // because that is what people type when they are looking for this kind of work rather
@@ -43,8 +46,11 @@ const statsOrigin = site.goatcounter ? `https://${site.goatcounter}.goatcounter.
          'unsafe-inline' stays for scripts because Astro inlines small bundled scripts whose hashes change
          every build, and for styles because of scoped <style> blocks and style="" attributes.
          The only data: URL is the film grain SVG in global.css. The one outside origin is the stats
-         counter, when site.goatcounter is set. Add an origin here before embedding anything external. */}
-    <meta http-equiv="Content-Security-Policy" content={`default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:${statsOrigin ? ` ${statsOrigin}` : ""}; media-src 'self'; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests`} />
+         counter, when site.goatcounter is set. Add an origin here before embedding anything external.
+         media-src also allows the Internet Archive, which hosts the Culture Machine Live audio: archive.org/download
+         redirects to an ia*.us.archive.org server. It has to be in every page's policy, not just the podcast page's,
+         because the client router keeps the first page's <meta> policy for the whole visit. */}
+    <meta http-equiv="Content-Security-Policy" content={`default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:${statsOrigin ? ` ${statsOrigin}` : ""}; media-src 'self' https://archive.org https://*.archive.org; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests`} />
     {statsOrigin && <meta name="stats" content={`${statsOrigin}/count`} />}
     <script is:inline>document.documentElement.classList.add("js");try{if(localStorage.getItem("motion")==="off")document.documentElement.classList.add("no-motion")}catch(e){}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -62,6 +68,7 @@ const statsOrigin = site.goatcounter ? `https://${site.goatcounter}.goatcounter.
     <link rel="icon" href={u("/favicon.ico")} sizes="32x32" />
     <link rel="apple-touch-icon" href={u("/apple-touch-icon.png")} />
     <link rel="manifest" href={u("/site.webmanifest")} />
+    {feed && <link rel="alternate" type="application/rss+xml" title={feed.title} href={new URL(u(feed.href), Astro.site ?? Astro.url).href} />}
     <link rel="preload" href={u("/fonts/bricolage-grotesque.woff2")} as="font" type="font/woff2" crossorigin />
     <ClientRouter />
   </head>

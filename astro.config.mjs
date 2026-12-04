@@ -32,6 +32,7 @@ const PAGE_DATA = {
   "/speaking/": ["src/pages/speaking.astro", "src/data/speaking.json"],
   "/press/": ["src/pages/press.astro", "src/data/press.json"],
   "/teaching/": ["src/pages/teaching.astro", "src/data/teaching.ts"],
+  "/culturemachine/": ["src/pages/culturemachine/index.astro", "src/data/culturemachine.json"],
 };
 function sourcesFor(path) {
   if (PAGE_DATA[path]) return PAGE_DATA[path];
