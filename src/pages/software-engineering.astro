@@ -4,6 +4,7 @@ import Base from "../layouts/Base.astro";
 import CursorField from "../components/CursorField.astro";
 import VideoBg from "../components/VideoBg.astro";
 import EmailLink from "../components/EmailLink.astro";
+import SignalsFeature from "../components/SignalsFeature.astro";
 import { site } from "../data/site";
 import { ids } from "../data/entities";
 
@@ -17,7 +18,7 @@ import { ids } from "../data/entities";
 const services = [
   {
     t: "Data platforms & pipelines",
-    d: "Systems that gather data from many sources, clean it, join it up and keep it current. Soundings sweeps the Companies House register every month into a live map of around 745,000 UK creative companies; Bearings reads over 1,100 funding sources every day.",
+    d: "Systems that gather data from many sources, clean it, join it up and keep it current. Signals reads filings, job adverts, council papers, tenders and the news every weekday into a live picture of a local economy; Soundings maps around 745,000 UK creative companies; Bearings reads over 1,100 funding sources every day.",
   },
   {
     t: "AI agents & automation",
@@ -141,6 +142,7 @@ const xr = [
 // Platforms of Pete's own that are in real use. His GitHub experiments stay on the experiments page:
 // on this page the client work leads.
 const built = [
+  { t: "Signals", href: "/work/signals", d: "An evidence engine for a local economy: sensors on Companies House, job adverts, council papers, tenders, funding calls, patents and the news, a reliability flag and a source on every figure, and a brief every weekday morning." },
   { t: "Soundings", href: "/work/soundings", d: "A live map of every registered UK creative company: agents, provenance on every fact, 65 regional views, and an evidence briefing for the Liverpool City Region Combined Authority." },
   { t: "Bearings", href: "/work/bearings", d: "A funding finder for North West businesses, built with Dreamlab, reading over 1,100 sources a day, with AI eligibility reading, alerts and an open API." },
 ];
@@ -171,7 +173,7 @@ const faqs = [
   },
   {
     q: "Can you build a data pipeline or a data platform for us?",
-    a: "Yes. Soundings, which Pete built, sweeps the Companies House register every month into a live map of around 745,000 UK creative companies across 65 regions, with the source and date behind every fact. Bearings reads over 1,100 funding sources every day. The same approach works for your own data.",
+    a: "Yes. Signals, which Pete built, reads Companies House, job adverts, council papers, tenders, funding calls, patents and the news every weekday into a live picture of the Liverpool City Region's digital and technology sector, with a reliability flag and a source on every figure. Soundings sweeps the Companies House register every month into a live map of around 745,000 UK creative companies across 65 regions, and Bearings reads over 1,100 funding sources every day. The same approach works for your own data, sector or programme.",
   },
   {
     q: "Can you build AI agents or automate part of our work?",
@@ -269,7 +271,7 @@ const schema = [
         <p>I'm Pete Woodbridge, a software engineer and creative technologist based in Liverpool. At <a href={u("/work/room")}>TMRW Foundation</a> I was Product Director on a web-based realtime games engine, leading engineering teams across the globe. In the studios, at <a href={u("/work/draw-and-code")}>Draw &amp; Code</a>, <a href={u("/work/pathway")}>Pathway</a> and <a href={u("/work/crucial-fx")}>Crucial FX</a>, it was 3D software and the pipelines around Unreal Engine, Unity and live production.</p>
         <p>Before that, I founded Immersive Storylab and built much of its VR, AR and experiential technology, on projects with Microsoft, Innovate UK and LNER. In universities I led technical and creative research: at <a href={u("/work/soda")}>SODA</a> in Manchester, immersive projects with the BBC and the European City of Science, and at LJMU, co-directing <a href={u("/work/xlab-ljmu")}>XLab</a> on projects with National Museums Liverpool and St George's Hall.</p>
         <p>On the programmes I ran, the work stayed hands-on: technical development in the <a href={u("/work/mediacity")}>MediaCity Innovation Hub</a>'s lab, with technical training and solutions for the businesses we supported, and, on <a href={u("/work/musicfutures")}>MusicFutures</a>, immersive, location-based experience development with Universal Music Group, and the data-mapping research that became <a href={u("/work/soundings")}>Soundings</a>. I also helped the city re-imagine the Littlewoods film studios as a 21st-century creative and technology campus, working on the demand case and bringing technical expertise to a project now backed by a £20 million commitment from the Treasury's Growth Mission Fund.</p>
-        <p>Through <a href={u("/work/dreamlab")}>Dreamlab</a> I support studios and SMEs with the technical side of their projects, from AI avatars to virtual production pipelines, and I run two data platforms: Soundings, and <a href={u("/work/bearings")}>Bearings</a>, which reads over 1,100 funding sources every day.</p>
+        <p>Through <a href={u("/work/dreamlab")}>Dreamlab</a> I support studios and SMEs with the technical side of their projects, from AI avatars to virtual production pipelines, and I run three data platforms: <a href={u("/work/signals")}>Signals</a>, an evidence engine for a local economy; Soundings; and <a href={u("/work/bearings")}>Bearings</a>, which reads over 1,100 funding sources every day.</p>
       </div>
     </div>
   </section>
@@ -337,6 +339,11 @@ const schema = [
     </div>
   </section>
 
+  <SignalsFeature
+    eyebrow="Data engineering: Signals"
+    lead="Signals is the data engineering in one place. Every weekday its sensors read Companies House, job adverts, events, council papers, tenders, funding calls, patents and the news, then clean, join and grade what they find into a live picture of the firms, skills, money and places that make up a sector."
+  />
+
   <section class="section" id="built">
     <div class="container">
       <div class="grid grid-2" style="align-items:end; margin-bottom: clamp(32px,4vw,56px)">
@@ -344,7 +351,7 @@ const schema = [
           <p class="eyebrow">Platforms in use</p>
           <h2 class="display h-lg" style="max-width:16ch">Data platforms I run.</h2>
         </div>
-        <p class="lead muted" data-reveal>Two live platforms built and maintained alongside the client work.</p>
+        <p class="lead muted" data-reveal>Three live platforms built and maintained alongside the client work.</p>
       </div>
       <ul class="built" data-reveal>
         {built.map((b) => (

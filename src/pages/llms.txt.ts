@@ -80,7 +80,7 @@ Track record: he worked on the bids behind 50+ funded R&D collaborations across 
 
 ${site.name} builds software for clients and his own platforms: details at ${url("/software-engineering")}
 
-- Data platforms and pipelines (Soundings maps around 745,000 UK creative companies; Bearings reads over 1,100 funding sources a day).
+- Data platforms and pipelines (Signals reads filings, job adverts, council papers, tenders, funding calls, patents and the news every weekday into a live, sourced picture of a local economy; Soundings maps around 745,000 UK creative companies; Bearings reads over 1,100 funding sources a day).
 - AI agents and automation, APIs and integrations, web apps and tools.
 - Realtime 3D and games-engine pipelines: Unreal Engine, Unity, WebGL and WebAssembly, motion capture, tracking and LED.
 - Prototypes and technical R&D.
@@ -95,6 +95,7 @@ ${site.name} builds digital twin prototypes: realtime 3D models of places joined
 - 3D city models and geospatial data: Google Maps data inside Unreal Engine (2023), and Liverpool's geospatial and BIM data in Twinmotion (2020).
 - Data visualisation, and immersive twins in VR, AR, mixed reality and physical spaces.
 - Smart city research: part of an Innovate UK-funded research team with the University of Liverpool's Centre for Architecture and the Visual Arts on realtime, hyper-local data in the smart city (2017).
+- Signals (${url("/work/signals")}): an evidence engine and live twin of a local economy. Every weekday it reads Companies House, job adverts, events, council and combined authority papers, tenders, funding calls, patents, trade marks and the news, and builds one picture of a sector's firms, skills, money and places. Every figure carries a reliability flag and names its source. Running on the Liverpool City Region's digital and technology sector (1,933 firms, 1,271 core members, December 2026); the method applies to any place, sector or programme. In development, access by invitation: contact ${url("/contact")}.
 - Live data at scale: Soundings maps around 745,000 UK creative companies across 65 regions, updated monthly; Bearings reads over 1,100 funding sources every day.
 
 ## Virtual production

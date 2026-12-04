@@ -4,6 +4,7 @@ import Base from "../layouts/Base.astro";
 import CursorField from "../components/CursorField.astro";
 import VideoBg from "../components/VideoBg.astro";
 import EmailLink from "../components/EmailLink.astro";
+import SignalsFeature from "../components/SignalsFeature.astro";
 import { site } from "../data/site";
 import { ids } from "../data/entities";
 
@@ -86,7 +87,11 @@ const faqs = [
   },
   {
     q: "Is a digital twin only for buildings and cities?",
-    a: "No. The same idea works for a venue, an event, a production or an economy. Soundings, which Pete built, keeps a live map of around 745,000 UK creative companies across 65 regions, updated every month, so policy questions can be answered from current data rather than an old report.",
+    a: "No. The same idea works for a venue, an event, a production or an economy. Signals, which Pete built, reads Companies House, job adverts, council papers, tenders, funding calls, patents and the news every weekday, and turns them into a live picture of the Liverpool City Region's digital and technology sector, with a reliability flag and a source on every figure. Soundings keeps a live map of around 745,000 UK creative companies across 65 regions, so policy questions can be answered from current data rather than an old report.",
+  },
+  {
+    q: "Can a live data twin track a programme or a different sector?",
+    a: "Yes. The method behind Signals is not tied to one place or one sector. It can be pointed at a whole economy, a single sector or cluster, or the real evidence behind a programme, to show what it is actually achieving rather than what was promised. Signals is in development and access is by invitation, so get in touch to find out more.",
   },
   {
     q: "Can you help fund a digital twin project?",
@@ -111,7 +116,7 @@ const schema = [
     employee: { "@id": ids.person },
     address: { "@type": "PostalAddress", addressLocality: "Liverpool", addressRegion: "Merseyside", addressCountry: "GB" },
     areaServed: site.areasServed.map((a) => ({ "@type": "Place", name: a })),
-    knowsAbout: ["Digital twins", "Smart cities", "3D city models", "Geospatial data", "BIM", "Realtime data", "Data pipelines", "Data visualisation", "Unreal Engine", "Twinmotion", "Mixed reality"],
+    knowsAbout: ["Digital twins", "Smart cities", "Economic evidence", "Local economic intelligence", "3D city models", "Geospatial data", "BIM", "Realtime data", "Data pipelines", "Data visualisation", "Unreal Engine", "Twinmotion", "Mixed reality"],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Digital twin services",
@@ -139,7 +144,7 @@ const schema = [
 ];
 ---
 <Base
-  title="Digital Twins, 3D City Models & Live Data, Liverpool"
+  title="Digital Twins & Live Data, Liverpool"
   description="Digital twins built hands-on: 3D city models, geospatial and live data pipelines, Unreal Engine and data visualisation, from Liverpool across the UK."
   image="/img/og/digital-twins.jpg"
   imageAlt="A realtime 3D model of MediaCity built from Google Maps data in Unreal Engine"
@@ -167,11 +172,16 @@ const schema = [
       <div class="prose" data-reveal>
         <p>I'm Pete Woodbridge, a creative technologist and software engineer based in Liverpool. Much of my work sits where realtime 3D meets data engineering: games engines like Unreal Engine on one side, and pipelines that gather, clean and join data from many sources on the other. A digital twin is where the two meet.</p>
         <p>I have brought <a href={u("/experiments#geospatial")}>Google Maps data into Unreal Engine</a> for realtime work in the built environment, and <a href={u("/experiments#rewilding")}>Liverpool's geospatial and BIM data</a> into Twinmotion. Back in 2017 I was part of an <a href={u("/experiments#intelligent-real-time-screen-media")}>Innovate UK-funded research team</a> with the University of Liverpool's Centre for Architecture and the Visual Arts, looking at realtime, hyper-local data in the smart city.</p>
-        <p>The data side runs at scale today. <a href={u("/work/soundings")}>Soundings</a> keeps a live map of around 745,000 UK creative companies across 65 regions, and <a href="https://getbearings.co.uk/" target="_blank" rel="noopener">Bearings</a>, built with Dreamlab, reads over 1,100 funding sources every day. Both are twins of a kind: live pictures of something that used to be a report, out of date before it was published.</p>
+        <p>The data side runs at scale today. <a href={u("/work/signals")}>Signals</a> is a live twin of a local economy: every weekday it reads filings, job adverts, council papers, tenders, funding calls, patents and the news, and shows which firms are growing, what skills employers want and what the place can actually do, with every figure flagged for how far it can be trusted. It builds on <a href={u("/work/soundings")}>Soundings</a>, which keeps a live map of around 745,000 UK creative companies across 65 regions, and <a href="https://getbearings.co.uk/" target="_blank" rel="noopener">Bearings</a>, built with Dreamlab, reads over 1,100 funding sources every day. All three are twins of a kind: live pictures of something that used to be a report, out of date before it was published.</p>
         <p>The two sides are starting to meet in a <a href={u("/experiments#liverpool-city-region-digital-twin")}>digital twin of the whole Liverpool City Region</a>, built in Unreal Engine with live business data from Soundings. And on the lighter side, my kids and I turned a twin of Liverpool and Birkenhead into <a href={u("/experiments#liverpool-unlocked")}>a Roblox game</a>.</p>
       </div>
     </div>
   </section>
+
+  <SignalsFeature
+    eyebrow="A twin of an economy"
+    lead="Signals is a live twin of a local economy rather than a building. Every weekday it reads Companies House, job adverts, events, council papers, tenders, funding calls, patents and the news, and turns them into one picture of the firms, skills, money and places that make up a sector."
+  />
 
   <section class="section section--line">
     <div class="container grid grid-2" style="align-items:start">
@@ -225,7 +235,7 @@ const schema = [
       <div class="stats method__stats" data-reveal>
         <div class="stat"><div class="stat__num">745k</div><div class="stat__label">UK creative companies on Soundings' live map</div></div>
         <div class="stat"><div class="stat__num">1,100+</div><div class="stat__label">funding sources Bearings reads every day</div></div>
-        <div class="stat"><div class="stat__num">65</div><div class="stat__label">like-for-like regional views, Cornwall to Shetland</div></div>
+        <div class="stat"><div class="stat__num">1,933</div><div class="stat__label">digital &amp; tech firms Signals tracks in the Liverpool City Region</div></div>
       </div>
     </div>
   </section>

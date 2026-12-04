@@ -27,6 +27,12 @@ export interface Project {
   seoTitle?: string;
   /** A live product with its own site. Structured data names it as a web application Pete made, so search engines and AI assistants connect the two sites. */
   product?: { id?: string; name: string; url: string; category: string; areaServed?: string[] };
+  /** Light or white footage: darken the hero video so the title stays readable. */
+  dim?: boolean;
+  /** Meta description for the project page, used instead of the tagline when the tagline is too poetic to tell a search engine what the page is. Keep it to 158 characters or fewer. */
+  seoDescription?: string;
+  /** Replaces the closing call-to-action line on the project page. */
+  cta?: string;
 }
 
 export const projects: Project[] = [
@@ -456,6 +462,39 @@ export const projects: Project[] = [
     cardRole: "Lecturer & R&D",
     clients: ["Apple", "Google", "BBC", "JISC"],
     size: "md",
+  },
+  {
+    // Figures from the Signals register, December 2026; components/SignalsFeature.astro carries the same ones.
+    // Signals is closed (access by invitation), so no `product`: that would mark it free to use.
+    slug: "signals",
+    tier: "more",
+    title: "Signals",
+    seoTitle: "Signals: Local Economy Evidence Engine",
+    seoDescription: "Signals reads Companies House, job adverts, council papers, tenders, funding calls and the news every weekday into a live, sourced picture of a local economy.",
+    org: "Signals",
+    orgUrl: "https://placesignals.uk/",
+    role: "Creator & Engineer",
+    period: "2026 – present",
+    tagline: "An evidence engine for the people growing a local economy. It reads the noise and surfaces the real signals.",
+    intro:
+      "Every local economy is noisy. Filings, adverts, papers and headlines pile up faster than anyone can read them, and much of what gets quoted is optimistic. Signals reads them for you.",
+    body: [
+      "Signals is an intelligence and strategy engine for the people whose job is to grow a local economy. Its sensors follow Companies House as filings happen, and read job adverts, events, council and combined authority papers, public tenders, funding calls, patents, trade marks and the news. From them it builds one live picture of a sector: which firms are there, who is growing and who is shrinking, what skills employers are asking for, and what the place can actually do.",
+      "It is built to be honest. Every figure carries a reliability flag, from robust official statistics, through dated or self-commissioned studies, to promotional claims. Every figure names its source. Visitor \"economic impact\" is shown as what it is, modelled spend rather than GVA. Where there is no evidence, Signals says so.",
+      "Then it turns signals into moves: who to call, which fund to bid for, and what would change the read. A brief arrives every weekday morning.",
+      "It builds on <a href=\"/work/soundings/\">Soundings</a>, which maps every registered creative company in the UK, and works as a digital twin of an economy rather than of a building: a live picture you can ask questions of, in place of a report that is out of date before it is published. The method is not tied to one place or one sector. It can be pointed at a whole economy, a single sector or cluster, or the real evidence behind a programme: what it is actually achieving, rather than what was promised.",
+      "Signals is running today on the digital and technology sector of the Liverpool City Region. It tracks 1,933 digital and technology firms in the six boroughs, including 1,271 core members that build technology (December 2026).",
+    ],
+    tags: ["Live data", "Data engineering", "Digital twins", "Economic evidence"],
+    video: "/video/signals.mp4",
+    poster: "/video/signals.jpg",
+    card: "/img/card-signals.webp",
+    cardVideo: "/video/signals-card.mp4",
+    cardRole: "Creator & Engineer",
+    clients: ["Liverpool City Region"],
+    size: "md",
+    dim: true,
+    cta: "Signals is in development and access is by invitation. If you would like to see it, or to point the method at your own place, sector or programme, get in touch.",
   },
   {
     slug: "dream-machine",

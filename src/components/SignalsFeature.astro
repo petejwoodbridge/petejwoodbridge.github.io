@@ -1,0 +1,63 @@
+---
+import { u } from "../lib/url";
+import VideoBg from "./VideoBg.astro";
+
+// Signals, Pete's evidence engine for local economies, as a full-width band with its advert behind it.
+// Used on the homepage, /digital-twins and /software-engineering; only the eyebrow and the lines above
+// the figures change per page. Figures are from the Signals register, December 2026: update them
+// here and in data/work.ts together. Signals is closed (access by invitation), so the ask is contact.
+interface Props {
+  eyebrow?: string;
+  /** Plain-text paragraph under the heading, worded for the page it sits on. */
+  lead?: string;
+}
+const {
+  eyebrow = "New: Signals",
+  lead = "Signals is an evidence engine for the people growing a local economy. Every weekday it reads Companies House, job adverts, events, council papers, tenders, funding calls, patents and the news, and turns them into a live picture of the firms, skills, money and places that make up a sector.",
+} = Astro.props;
+
+const stats = [
+  { num: "1,933", label: "digital & tech firms tracked across the Liverpool City Region's six boroughs" },
+  { num: "1,271", label: "core members that build technology" },
+  { num: "Mon–Fri", label: "a fresh brief every weekday morning" },
+];
+---
+<section class="section signals" id="signals">
+  <VideoBg src={u("/video/signals.mp4")} poster={u("/video/signals.jpg")} soft dim priority={false} />
+  <div class="container signals__inner">
+    <div class="grid grid-2" style="align-items:start">
+      <div data-reveal>
+        <p class="eyebrow">{eyebrow}</p>
+        <h2 class="display h-lg" style="max-width:14ch">Evidence, not optimism.</h2>
+      </div>
+      <div class="prose" data-reveal>
+        <p class="lead">{lead}</p>
+        <p>Every figure carries a flag for how far it can be trusted, and names its source. Where there is no evidence, Signals says so. Then it turns the signals into moves: who to call, which fund to bid for, and what would change the read.</p>
+        <p>The method works for any place or sector, from a whole economy to the real evidence behind a single programme. It builds on <a href={u("/work/soundings")}>Soundings</a>, and is running today on the digital and technology sector of the Liverpool City Region.</p>
+        <div class="btn-row" style="margin-top:1.4rem">
+          <a class="btn btn--volt" href={u("/contact")}>Ask me about Signals <span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="btn" href={u("/work/signals")}>How it works</a>
+        </div>
+        <p class="muted signals__note">In development. Access is by invitation.</p>
+      </div>
+    </div>
+    <div class="stats signals__stats" data-reveal>
+      {stats.map((s) => (
+        <div class="stat"><div class="stat__num">{s.num}</div><div class="stat__label">{s.label}</div></div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .signals { position: relative; overflow: hidden; }
+  .signals__inner { position: relative; z-index: 1; }
+  .signals__note { margin-top: 0.9rem; font-size: 0.9rem; }
+  .signals__stats { margin-top: clamp(40px, 5vw, 72px); grid-template-columns: repeat(3, 1fr); }
+  .signals__stats .stat:last-child { border-right: 0; }
+  @media (max-width: 900px) {
+    .signals__stats { grid-template-columns: 1fr; }
+    .signals__stats .stat { border-right: 0; border-bottom: 1px solid var(--line); }
+    .signals__stats .stat:last-child { border-bottom: 0; }
+  }
+</style>

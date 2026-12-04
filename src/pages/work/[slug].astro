@@ -27,12 +27,14 @@ const clip = (t: string) => {
   const clause = Math.max(cut.lastIndexOf(", "), cut.lastIndexOf(": "), cut.lastIndexOf("; "));
   return `${cut.slice(0, clause > 100 ? clause : cut.lastIndexOf(" ")).replace(/[\s,;:.–-]+$/, "")}…`;
 };
-const description = tagline.length + tail.length <= MAX ? tagline + tail : clip(tagline);
+const description = p.seoDescription ?? (tagline.length + tail.length <= MAX ? tagline + tail : clip(tagline));
 
 // A pointer from each project to the service or page it most relates to.
 const academic = ["xlab-ljmu", "soda", "disruptive-media"].includes(p.slug);
 const programme = ["musicfutures", "mediacity", "dreamlab"].includes(p.slug);
 // Projects where virtual production was part of the job also point at the /virtual-production hub.
+// Live data platforms point at the digital twin and data engineering pages.
+const data = ["signals"].includes(p.slug);
 const vp = ["pathway", "draw-and-code", "xlab-ljmu", "mediacity", "crucial-fx", "dreamlab"].includes(p.slug);
 
 // The share card where one exists, otherwise the card image.
@@ -142,7 +144,7 @@ const projectSchema = [
   <section class="hero hero--page">
     {/* Named so a work card's image morphs into this hero on navigation (WorkCard carries the same name). */}
     <div class="hero__media" transition:name={`project-${p.slug}`}>
-      <VideoBg src={u(p.video)} poster={u(p.poster)} />
+      <VideoBg src={u(p.video)} poster={u(p.poster)} dim={p.dim} />
     </div>
     <CursorField variant="grid" />
     <div class="container hero__inner">
@@ -175,6 +177,8 @@ const projectSchema = [
             <p>Related: my <a href={u("/teaching")}>teaching, lecturing and curriculum design</a>.</p>
           ) : programme ? (
             <p>Related: <a href={u("/research")}>R&amp;D and innovation programmes</a> and how to <a href={u("/contact")}>work with me</a>.</p>
+          ) : data ? (
+            <p>Related: <a href={u("/digital-twins")}>digital twins and live data</a>, and <a href={u("/software-engineering")}>software and data engineering</a> in Liverpool and Manchester.</p>
           ) : (
             <p>Related: <a href={u("/ai")}>AI consultancy, prototyping and training</a> in Liverpool and Manchester.</p>
           )}
@@ -206,7 +210,9 @@ const projectSchema = [
       <h2 class="display h-lg" data-reveal>Working on something like this?</h2>
       <div class="cta__row" data-reveal>
         <p class="lead measure muted">
-          {academic
+          {p.cta
+            ? p.cta
+            : academic
             ? "Guest lectures, course design or a live brief for students: I'm always glad to hear what you're planning."
             : programme
               ? "A programme, a lab or a funding bid: happy to share what worked here, and what I'd do differently next time."
